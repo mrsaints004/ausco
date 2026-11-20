@@ -1,0 +1,13 @@
+import { chromium } from '@playwright/test';
+const browser=await chromium.launch({headless:true,executablePath:'/home/jammy/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome'});
+const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://localhost:5173/',{waitUntil:'networkidle'});
+await page.evaluate(()=>document.fonts.ready);
+await page.screenshot({path:'design/home-desktop.png',fullPage:true});
+console.log(JSON.stringify({title:await page.title(),headings:await page.locator('h1').allTextContents(),errors,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)}));
+await page.setViewportSize({width:390,height:844});
+await page.reload({waitUntil:'networkidle'});
+await page.screenshot({path:'design/home-mobile.png',fullPage:true});
+console.log(JSON.stringify({mobileOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)}));
+await browser.close();

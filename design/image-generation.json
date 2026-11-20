@@ -1,0 +1,30 @@
+{
+  "mode": "Built-in image_gen tool",
+  "assets": [
+    {
+      "name": "hero",
+      "prompt": "Use case: product-mockup. Asset type: premium automotive supply website campaign hero. Create a photorealistic luxury industrial still life: two unbranded black motorcycle/tricycle rubber tyres, one large upright tyre at a three-quarter angle and a smaller upright tyre slightly behind it; on a low dark charcoal plinth in the foreground a polished chrome combination spanner, socket ratchet and two sockets, and a pair of red and black mechanic pliers. Dark black charcoal seamless studio, dramatic soft silver rim lighting from above left, very restrained red light reflected on the right edge. Strong tactile deep black tread detail and precise chrome reflections. Composition: objects grouped slightly right of center, fill 85% of frame; elegant realistic product photography, sculptural proportions, wide landscape 3:2. Background almost black #111314. No text, no watermark, no logos, no people. Not a website screenshot. Save final asset to workspace.",
+      "output": "public/images/tyres-and-tools-hero.webp"
+    },
+    {
+      "name": "toolkit",
+      "prompt": "Use case: background-extraction. Edit target: the supplied photo of an open green mechanics tool case. Remove all phone screenshot interface, status bars, reply buttons, store surroundings, fabric and background. Keep the actual green open tool case and its arrangement of chrome sockets, spanners and black and red ratchets as faithfully as possible; do not add brands or change contents. Create a crisp clean premium catalogue photograph of the entire open tool case, centered and fully visible with generous margin, on a light grey #f1f2f2 studio background with a subtle natural grounding shadow. Balanced studio lighting, realistic metallic reflections, true green case color. Camera view and identity preserved. Landscape 4:3 composition. No text, no watermarks, no interface.",
+      "output": "public/images/mechanics-tool-case-studio.webp"
+    },
+    {
+      "name": "spanners",
+      "prompt": "Use case: background-extraction. Edit target: supplied screenshot product photo. Isolate the entire twelve-piece polished offset ring spanner set in its black roll pouch with blue trim. Keep the two closed offset ring ends of every spanner, faithfully preserve the individual tool geometry and black pouch. Remove ALL phone interface, text overlays, surrounding floor and store background. Create a clean premium realistic catalogue photograph on a seamless light grey #f1f2f2 studio background with subtle natural shadow. All products fully visible with generous 12% empty margin, centered in a landscape 4:3 image. Improve illumination and sharpness while keeping product identity faithful. No added logos, no added text, no watermarks, no UI.",
+      "output": "public/images/spanners-studio.webp"
+    },
+    {
+      "name": "pliers",
+      "prompt": "Use case: background-extraction. Edit target: supplied screenshot product photo. Isolate the four red handle pliers with blue end caps, including the long-nose pliers, combination pliers and diagonal cutter. Preserve their number, jaws, handle colors and geometry; arrange neatly with a little separation, remove loose cardboard packaging. Remove ALL phone interface, text overlays, surrounding floor and store background. Create a clean premium realistic catalogue photograph on a seamless light grey #f1f2f2 studio background with subtle natural shadow. All products fully visible with generous 12% empty margin, centered in a landscape 4:3 image. Improve illumination and sharpness while keeping product identity faithful. No added logos, no added text, no watermarks, no UI.",
+      "output": "public/images/pliers-studio.webp"
+    },
+    {
+      "name": "screwdrivers",
+      "prompt": "Use case: background-extraction. Edit target: supplied screenshot product photo. Isolate the six screwdrivers with yellow-and-black contoured grips and chrome shafts. Keep their colors, shapes, number and proportions. Remove the cardboard box, arrange neatly with separated shafts. Remove ALL phone interface, text overlays, surrounding floor and store background. Create a clean premium realistic catalogue photograph on a seamless light grey #f1f2f2 studio background with subtle natural shadow. All products fully visible with generous 12% empty margin, centered in a landscape 4:3 image. Improve illumination and sharpness while keeping product identity faithful. No added logos, no added text, no watermarks, no UI.",
+      "output": "public/images/screwdrivers-studio.webp"
+    }
+  ]
+}
