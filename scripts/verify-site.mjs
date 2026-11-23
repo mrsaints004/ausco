@@ -1,10 +1,12 @@
 import { chromium, expect } from "@playwright/test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-const executablePath =
-  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-  "/home/jammy/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome";
-const browser = await chromium.launch({ headless: true, executablePath });
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+const browser = await chromium.launch({
+  headless: true,
+  ...(executablePath ? { executablePath } : {}),
+});
+const base = process.env.QA_URL || "http://localhost:5173";
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1000 },
   reducedMotion: "reduce",
@@ -14,10 +16,9 @@ const errors = [];
 const failedAssets = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("response", (r) => {
-  if (r.status() >= 400 && r.url().startsWith("http://localhost:5173/"))
+  if (r.status() >= 400 && r.url().startsWith(base + "/"))
     failedAssets.push(`${r.status()} ${r.url()}`);
 });
-const base = process.env.QA_URL || "http://localhost:5173";
 async function go(path) {
   await page.goto(base + path, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
@@ -49,6 +50,17 @@ await expect(page.locator(".search-results>a")).toHaveCount(1);
 await page.keyboard.press("Escape");
 await expect(page.locator("dialog[open]")).toHaveCount(0);
 checks.push("Global product search and keyboard dismissal");
+await page
+  .getByRole("button", { name: "Search products", exact: true })
+  .click();
+await page.getByRole("textbox", { name: "Search all products" }).fill("Apollo");
+await page
+  .locator(".search-dialog-input")
+  .getByRole("button", { name: "Search", exact: true })
+  .click();
+await expect(page).toHaveURL(/\/products\?q=Apollo$/);
+await expect(page.locator(".product-card")).toHaveCount(1);
+checks.push("Search submission navigates to matching catalogue results");
 await go("/products?category=Tyres");
 await expect(page.locator(".product-card")).toHaveCount(4);
 checks.push("Tyre category shows the four supplied brands");
@@ -115,6 +127,8 @@ const downloadPromise = page.waitForEvent("download");
 await page.getByRole("button", { name: "Download list", exact: true }).click();
 const download = await downloadPromise;
 assert.equal(download.suggestedFilename(), "ausco-product-enquiry.txt");
+await expect(page.locator(".toast button")).toHaveCount(0);
+checks.push("Download confirmation has no unrelated enquiry action");
 checks.push(
   "Email enquiry and downloadable quote list include entered details",
 );

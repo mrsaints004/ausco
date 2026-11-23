@@ -1,46 +1,56 @@
-# AUSCO Ventures International
+# Ausco Ventures International
 
-A responsive company website and product enquiry catalogue, built inside this folder using the same core stack as `export` and `verdant-global`: **React 19, TypeScript, Vite, Tailwind CSS 4, Framer Motion, Lucide React and React Router**.
+Company website and product enquiry catalogue for motorcycle and tricycle tyres, hand tools and workshop supplies in Lagos and Nnewi, Nigeria.
 
-## Run locally
+## Development
+
+Requires Node.js 22.12 or later and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. For a production build:
+Open the URL printed by Vite. File polling is enabled for reliable live updates on Windows and WSL.
+
+## Production
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Included
+The build checks TypeScript and creates `dist/`. Static hosts must route application URLs such as `/products` and `/contact` to `index.html`. Hosting configurations are included for Sites, Vercel and hosts that support `_redirects`.
 
-- Responsive homepage, searchable catalogue, individual product pages and contact/location page.
-- All 42 supplied product photographs, identified and given descriptive WebP filenames, plus entries for the four supplied tyre brands.
-- Product category filters, brand search, alphabetical sorting and progressive loading.
-- Enquiry list with editable quantities and browser-local persistence.
-- User-reviewed WhatsApp and email enquiries; copy and download options. No backend or payment service is needed for this enquiry workflow.
-- All three supplied business locations, telephone and email links, and Google Maps direction searches.
-- Keyboard-accessible native dialogs, reduced-motion support, image descriptions and responsive layouts.
-- Business metadata, social sharing metadata, favicon and structured business information.
+## Content
 
-## Content and assets
+- `src/data.ts`: product catalogue, descriptions, contact details and branch addresses.
+- `src/App.tsx`: pages, navigation, search and enquiry workflow.
+- `src/styles.css`: responsive layout, typography and brand styling.
+- `public/images/`: optimised logos, product photographs and campaign assets.
+- `attachments/`: original product photographs, retained unchanged.
+- `design/asset-manifest.json`: original-to-optimised image mapping.
+- `design/image-generation.json`: campaign asset provenance and production records.
 
-Edit products, contact details and locations in `src/data.ts`. The supplied business card is the source for the telephone numbers and email. The latest addresses from the client brief take precedence over the older card address.
+The catalogue contains 42 photographed tool entries and four tyre brand entries. Tyre imagery is labelled as illustrative. Specifications, prices and availability are confirmed by the business during an enquiry.
 
-Original images and logos are preserved. `public/images/products/` contains descriptively renamed WebP copies of every supplied product photograph. Screenshot interfaces are cropped out in the catalogue presentation using CSS. `design/asset-manifest.json` maps each original photo to its renamed asset.
+## Enquiries
 
-The main tyre-and-tool campaign image is an AI-created illustration, not a photograph of a specific stocked tyre. Tyre product entries label the image as illustrative and ask buyers to confirm fit and availability. Four featured tool photographs were cleaned with the built-in image generation tool; customers are asked to confirm exact set contents and specifications. The five final campaign/studio assets are in `public/images/`. Exact prompts and output paths are recorded in `design/image-generation.json`.
+Visitors can save products and quantities in their browser, then review and send their list using WhatsApp or their email app. Copy and download options are also available. The website does not submit orders or process payments.
 
-Prices, stock levels, delivery terms, trading history and testimonials have not been invented. The enquiry flow asks the business to confirm pricing, product details and availability. WhatsApp links use the primary number printed on the supplied business card; account availability should be confirmed by the business.
+Telephone numbers and email are taken from the supplied business card. Addresses follow the client’s latest details. Confirm that the primary telephone number is connected to the intended WhatsApp account before a public launch.
 
-## Verification and deployment
+## Verification
 
-`npm run build` checks TypeScript and creates the deployable `dist/` folder. `scripts/verify-site.mjs` exercises catalogue filters, search, ordering, enquiry quantities, saved lists, download/email preparation, mobile navigation and responsive widths. Its latest results and desktop/mobile screenshots are in `design/`.
+`scripts/verify-site.mjs` checks product search, filters, sorting, enquiry quantities and persistence, downloads, contact links, keyboard dismissal and responsive layouts.
 
-The verification script accepts `QA_URL` and `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` environment variables. Install a compatible Playwright Chromium browser when running checks on another computer.
+```bash
+npx playwright install chromium
+node scripts/verify-site.mjs
+```
 
-Static hosting needs an SPA fallback to `index.html` for `/products`, `/products/:id` and `/contact`. Netlify/Cloudflare-style `_redirects` and a Vercel configuration are included. The Sites project identity is retained in `.openai/hosting.json`. Contact details are public business content; enquiry details remain in the visitor’s browser until they choose to send through WhatsApp or their email app.
+The development server must be running first. Set `QA_URL` to check another local server or `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing Chromium executable. Screenshots and the verification report are saved in `design/`.
+
+## Stack
+
+React 19, TypeScript, Vite, Tailwind CSS 4, Framer Motion, Lucide React and React Router.

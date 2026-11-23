@@ -6,6 +6,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useNavigate,
   useSearchParams,
 } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -43,7 +44,7 @@ type ShopContextType = {
   setQuantity: (id: string, n: number) => void;
   openQuote: () => void;
   openSearch: () => void;
-  notify: (message: string) => void;
+  notify: (message: string, showEnquiry?: boolean) => void;
 };
 const ShopContext = createContext<ShopContextType>(null!);
 const useShop = () => useContext(ShopContext);
@@ -174,7 +175,7 @@ function Footer() {
           <p>
             The right tyres. The right tools.
             <br />
-            The people to help you find them.
+            Motorcycle tyres and workshop supplies.
           </p>
           <div className="footer-contact-icons">
             <a href={`tel:${contact.phone}`} aria-label="Call Ausco">
@@ -226,7 +227,7 @@ function Footer() {
           © {new Date().getFullYear()} Ausco Ventures International. All rights
           reserved.
         </p>
-        <p>Tyres. Tools. Total confidence.</p>
+        <p>Lagos · Nnewi · Nigeria</p>
         <a href="#top">Back to top</a>
       </div>
     </footer>
@@ -327,9 +328,9 @@ function Home() {
               BUILD <span>BETTER.</span>
             </h1>
             <p>
-              For the road ahead and the work at hand.
-              <br className="desktop-break" /> Discover tyres and tools that
-              mean business.
+              Motorcycle and tricycle tyres, hand tools,
+              <br className="desktop-break" /> and workshop supplies in Lagos
+              and Nnewi.
             </p>
             <div className="hero-ctas">
               <Link to="/products" className="button button-red">
@@ -344,7 +345,7 @@ function Home() {
                 <CheckCheck size={22} />
               </div>
               <p>
-                Your next essential starts here.
+                Tyres, hand tools & workshop supplies.
                 <span>Serving riders, workshops & businesses.</span>
               </p>
             </div>
@@ -383,27 +384,27 @@ function Home() {
             <Disc3 />
             <span>
               Two & three-wheel tyres
-              <small>Made for your everyday journey</small>
+              <small>Motorcycle & tricycle options</small>
             </span>
           </div>
           <div>
             <Wrench />
             <span>
               Tools for the trade
-              <small>From a quick fix to a full toolkit</small>
+              <small>Individual tools & complete sets</small>
             </span>
           </div>
           <div>
             <PackageCheck />
             <span>
               Retail & trade enquiries
-              <small>One item or your next supply</small>
+              <small>Individual & bulk quantities</small>
             </span>
           </div>
           <div>
             <MapPin />
             <span>
-              Lagos & Nnewi<small>Find an Ausco location near you</small>
+              Lagos & Nnewi<small>Head office, shop & branch</small>
             </span>
           </div>
         </div>
@@ -411,9 +412,9 @@ function Home() {
       <section id="brands" className="brands-section">
         <div className="container brands-inner">
           <p>
-            THE NAMES YOU KNOW.
+            OUR TYRE BRANDS.
             <br />
-            <b>THE CHOICE YOU NEED.</b>
+            <b>FOUR BRANDS TO CHOOSE FROM.</b>
           </p>
           <div className="brand-wordmarks">
             <Link to="/products?q=Apollo" className="apollo">
@@ -438,8 +439,8 @@ function Home() {
         <div className="container">
           <Reveal className="section-heading">
             <div>
-              <Eyebrow>FIND YOUR ESSENTIALS</Eyebrow>
-              <h2>Made for what you do.</h2>
+              <Eyebrow>SHOP BY CATEGORY</Eyebrow>
+              <h2>Tyres, tools & workshop supplies.</h2>
             </div>
             <Link to="/products" className="text-link">
               Explore the catalogue <Plus size={17} />
@@ -476,9 +477,7 @@ function Home() {
                   alt="Open mechanics tool case with sockets, ratchets and spanners"
                   loading="lazy"
                 />
-                <span className="category-top">
-                  PUT POSSIBILITY IN YOUR HANDS
-                </span>
+                <span className="category-top">MECHANICAL TOOLS & SETS</span>
                 <div>
                   <span>
                     <h3>
@@ -526,8 +525,8 @@ function Home() {
         <div className="container">
           <Reveal className="section-heading">
             <div>
-              <Eyebrow>THE WORKSHOP EDIT</Eyebrow>
-              <h2>A better-equipped everyday.</h2>
+              <Eyebrow>FEATURED TOOLS</Eyebrow>
+              <h2>Equip your workshop.</h2>
             </div>
             <Link className="text-link" to="/products">
               View all products <Plus size={17} />
@@ -543,8 +542,7 @@ function Home() {
               ))}
           </div>
           <p className="catalogue-footnote">
-            Find the tools you need. Speak to our team for sizes, current
-            availability and a quote.
+            Contact our team for product sizes, availability and pricing.
           </p>
         </div>
       </section>
@@ -558,44 +556,45 @@ function Home() {
               loading="lazy"
             />
             <div className="about-visual-caption">
-              <span>ROOTED IN NIGERIA.</span>
-              <b>READY FOR WHAT’S NEXT.</b>
+              <span>AUSCO VENTURES</span>
+              <b>INTERNATIONAL.</b>
             </div>
             <span className="about-coordinate">LAGOS · NNEWI</span>
           </Reveal>
           <Reveal className="about-copy">
-            <Eyebrow>THIS IS AUSCO</Eyebrow>
+            <Eyebrow>ABOUT AUSCO</Eyebrow>
             <h2>
               Your work matters.
               <br />
               So does your supplier.
             </h2>
             <p>
-              Every journey begins with the right tyres. Every job starts with
-              the right tools. At Ausco Ventures International, we bring both
-              within reach.
+              Ausco Ventures International supplies motorcycle and tricycle
+              tyres, hand tools and workshop equipment from our locations in
+              Lagos and Nnewi.
             </p>
             <p>
-              From motorcycle and tricycle tyres to hand tools and mechanical
-              essentials, our range serves the everyday needs of riders,
-              tradespeople, workshops and businesses.
+              Our range includes Apollo, Ausco, Giant Moon and Mecho tyres,
+              alongside spanners, screwdrivers, pliers, sockets and carpentry
+              tools. We welcome enquiries from riders, tradespeople, retailers
+              and workshops.
             </p>
             <div className="about-values">
               <div>
                 <Check size={17} />
-                <span>Four tyre brands. More choice.</span>
+                <span>Motorcycle & tricycle tyre options.</span>
               </div>
               <div>
                 <Check size={17} />
-                <span>A wide selection of practical hand tools.</span>
+                <span>Hand tools, sockets & mechanical tool sets.</span>
               </div>
               <div>
                 <Check size={17} />
-                <span>People you can speak to in Lagos & Nnewi.</span>
+                <span>Locations in Lagos & Nnewi.</span>
               </div>
             </div>
             <Link to="/contact" className="button button-dark">
-              Meet us at Ausco <MapPin size={17} />
+              Visit Ausco <MapPin size={17} />
             </Link>
           </Reveal>
         </div>
@@ -605,14 +604,14 @@ function Home() {
           <Reveal>
             <Eyebrow light>FOR SHOPS, WORKSHOPS & BUSINESSES</Eyebrow>
             <h2>
-              Big job?
+              Buying for your business?
               <br />
-              Let’s build your supply list.
+              Request a trade quote.
             </h2>
             <p>
-              Tell us what you need, the quantities, and where you are.
+              Send your product list, quantities and location.
               <br />
-              Our team will take it from there.
+              We’ll confirm availability and pricing.
             </p>
             <button className="button button-white" onClick={openQuote}>
               Start a trade enquiry <ShoppingBag size={17} />
@@ -634,8 +633,8 @@ function Home() {
         <div className="container">
           <Reveal className="section-heading">
             <div>
-              <Eyebrow>GOOD PEOPLE. REAL PLACES.</Eyebrow>
-              <h2>Come find your essentials.</h2>
+              <Eyebrow>OUR LOCATIONS</Eyebrow>
+              <h2>Visit us in Lagos or Nnewi.</h2>
             </div>
             <Link to="/contact" className="text-link">
               All locations & contact <MapPin size={17} />
@@ -647,11 +646,11 @@ function Home() {
       <section className="section faq-section">
         <div className="container faq-grid">
           <Reveal>
-            <Eyebrow>A LITTLE HELP, BEFORE YOU START</Eyebrow>
+            <Eyebrow>ORDERING & PRODUCT ENQUIRIES</Eyebrow>
             <h2>
-              Good questions.
+              How can we
               <br />
-              Straight answers.
+              help you?
             </h2>
             <p>Need a hand with something else?</p>
             <a href={`tel:${contact.phone}`} className="text-link">
@@ -757,9 +756,7 @@ function Catalogue() {
           <h1>
             Right part. <span>Right here.</span>
           </h1>
-          <p>
-            Find your next workshop essential or the tyres for your next mile.
-          </p>
+          <p>Browse motorcycle tyres, hand tools and workshop equipment.</p>
         </div>
         <Wrench className="banner-icon" aria-hidden="true" />
       </section>
@@ -895,9 +892,8 @@ function Catalogue() {
             <div className="catalogue-info">
               <PackageCheck size={22} />
               <p>
-                <b>A quote that fits your needs.</b> Add products to your
-                enquiry. Our team will confirm specifications, availability and
-                pricing.
+                <b>Request a quote.</b> Add products and quantities to your
+                enquiry, then send your list to our team.
               </p>
             </div>
           </div>
@@ -932,20 +928,23 @@ function ProductDetail() {
           <div className="detail-grid">
             <div>
               <ProductImage product={product} large />
-              <p className="photo-disclaimer">
-                {product.note ||
-                  "Product photo from our range. Confirm the exact model and specifications with our team."}
-              </p>
+              {product.note && (
+                <p className="photo-disclaimer">{product.note}</p>
+              )}
             </div>
             <div className="detail-copy">
               <Eyebrow>{product.category}</Eyebrow>
               <h1>{product.name}</h1>
               <p className="detail-description">{product.description}</p>
               <div className="price-enquiry">
-                <span>Let’s find your best fit.</span>
-                <p>Request current pricing & availability</p>
+                <span>Pricing on enquiry</span>
+                <p>
+                  Contact us for available sizes, specifications and a quote.
+                </p>
               </div>
-              <label className="quantity-label">Quantity needed</label>
+              <label className="quantity-label" htmlFor="product-quantity">
+                Quantity needed
+              </label>
               <div className="detail-order">
                 <div className="quantity-control">
                   <button
@@ -956,6 +955,7 @@ function ProductDetail() {
                     <Minus size={16} />
                   </button>
                   <input
+                    id="product-quantity"
                     aria-label="Product quantity"
                     type="number"
                     min="1"
@@ -1051,13 +1051,13 @@ function Contact() {
             <ChevronRight size={14} />
             <span>Find us</span>
           </div>
-          <Eyebrow>REAL PEOPLE. READY TO HELP.</Eyebrow>
+          <Eyebrow>CONTACT AUSCO</Eyebrow>
           <h1>
             Let’s get <span>to work.</span>
           </h1>
           <p>
-            Visit us in Lagos or Nnewi. Call, message, or build your enquiry
-            online.
+            Call our team, send a product enquiry, or visit one of our
+            locations.
           </p>
         </div>
         <MapPin className="banner-icon" aria-hidden="true" />
@@ -1083,8 +1083,8 @@ function Contact() {
           <button onClick={openQuote}>
             <ShoppingBag />
             <span>
-              <small>LET’S MAKE YOUR LIST</small>
-              <b>Build a product enquiry</b>
+              <small>PRODUCT ENQUIRIES</small>
+              <b>Request a product quote</b>
               <p>Products, quantities & your requirements</p>
             </span>
           </button>
@@ -1095,7 +1095,7 @@ function Contact() {
           <div className="section-heading">
             <div>
               <Eyebrow>OUR LOCATIONS</Eyebrow>
-              <h2>There’s an Ausco near your work.</h2>
+              <h2>Our offices, shop & branch.</h2>
             </div>
           </div>
           {locations.map((l) => (
@@ -1131,9 +1131,9 @@ function Contact() {
       </section>
       <section className="contact-bottom">
         <div className="container">
-          <Eyebrow light>THE NEXT STEP IS SIMPLE</Eyebrow>
-          <h2>A question. A product. A whole supply list.</h2>
-          <p>Whatever you’re looking for, start a conversation with Ausco.</p>
+          <Eyebrow>PRODUCT & TRADE ENQUIRIES</Eyebrow>
+          <h2>Speak to the Ausco team.</h2>
+          <p>Ask about tyre sizes, tool specifications or bulk quantities.</p>
           <a
             className="button button-white"
             href={whatsappLink(
@@ -1200,6 +1200,7 @@ function SearchDialog({
   onClose: () => void;
 }) {
   const [q, setQ] = useState("");
+  const navigate = useNavigate();
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (open) {
@@ -1221,7 +1222,7 @@ function SearchDialog({
     >
       <div className="dialog-heading">
         <div>
-          <Eyebrow>FIND YOUR NEXT ESSENTIAL</Eyebrow>
+          <Eyebrow>SEARCH THE CATALOGUE</Eyebrow>
           <h2>What are you looking for?</h2>
         </div>
         <button
@@ -1236,7 +1237,7 @@ function SearchDialog({
         onSubmit={(e) => {
           e.preventDefault();
           onClose();
-          window.location.href = `/products?q=${encodeURIComponent(q)}`;
+          navigate(`/products?q=${encodeURIComponent(q)}`);
         }}
         className="search-dialog-input"
       >
@@ -1316,7 +1317,7 @@ function QuoteDialog({
     >
       <div className="dialog-heading">
         <div>
-          <Eyebrow>LET’S MAKE IT HAPPEN</Eyebrow>
+          <Eyebrow>REQUEST A QUOTE</Eyebrow>
           <h2>
             Your enquiry
             <span className="quote-title-count">{selected.length}</span>
@@ -1331,8 +1332,7 @@ function QuoteDialog({
         </button>
       </div>
       <p className="quote-intro">
-        Build your list. We’ll help with specifications, availability and
-        pricing.
+        Choose your products and quantities, then send your enquiry to our team.
       </p>
       {selected.length ? (
         <div className="quote-items">
@@ -1387,7 +1387,7 @@ function QuoteDialog({
       ) : (
         <div className="quote-empty">
           <ShoppingBag size={37} />
-          <h3>A great job starts with a list.</h3>
+          <h3>Your enquiry list is empty.</h3>
           <p>
             Add products from the catalogue, or tell us what you need below.
           </p>
@@ -1403,7 +1403,7 @@ function QuoteDialog({
           window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
         }}
       >
-        <h3>A few details help us help you.</h3>
+        <h3>Your details</h3>
         <div className="form-row">
           <label>
             Your name <span>(optional)</span>
@@ -1446,8 +1446,7 @@ function QuoteDialog({
           <Mail size={18} /> Prepare an email enquiry
         </a>
         <p className="quote-privacy">
-          Your enquiry opens in WhatsApp or your email app for you to review and
-          send. No payment is taken on this website.
+          Review your enquiry in WhatsApp or your email app before sending.
         </p>
         <div className="quote-other">
           <button
@@ -1477,9 +1476,9 @@ function NotFound() {
   return (
     <section className="section">
       <div className="container empty-state">
-        <Eyebrow>LET’S GET YOU BACK ON TRACK</Eyebrow>
-        <h1>That part isn’t here.</h1>
-        <p>The page may have moved. Your next essential is still waiting.</p>
+        <Eyebrow>PAGE NOT FOUND</Eyebrow>
+        <h1>We couldn’t find this page.</h1>
+        <p>Browse our catalogue or contact the team for help.</p>
         <Link to="/products" className="button button-red">
           Explore products <ShoppingBag size={17} />
         </Link>
@@ -1539,6 +1538,7 @@ export default function App() {
   const [quote, setQuote] = useState(false);
   const [search, setSearch] = useState(false);
   const [toast, setToast] = useState("");
+  const [toastHasAction, setToastHasAction] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
     try {
@@ -1547,8 +1547,9 @@ export default function App() {
       /* Storage may be unavailable in private browsers. */
     }
   }, [items]);
-  const notify = (message: string) => {
+  const notify = (message: string, showEnquiry = false) => {
     setToast(message);
+    setToastHasAction(showEnquiry);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setToast(""), 3200);
   };
@@ -1563,7 +1564,7 @@ export default function App() {
           )
         : [...old, { id, quantity }];
     });
-    notify("Added to your enquiry.");
+    notify("Added to your enquiry.", true);
   };
   const setQuantity = (id: string, n: number) =>
     setItems((old) =>
@@ -1617,14 +1618,16 @@ export default function App() {
       >
         <Check size={18} />
         {toast}
-        <button
-          onClick={() => {
-            setToast("");
-            setQuote(true);
-          }}
-        >
-          View enquiry
-        </button>
+        {toastHasAction && (
+          <button
+            onClick={() => {
+              setToast("");
+              setQuote(true);
+            }}
+          >
+            View enquiry
+          </button>
+        )}
       </div>
     </ShopContext.Provider>
   );

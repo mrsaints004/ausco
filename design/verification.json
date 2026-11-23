@@ -1,12 +1,14 @@
 {
-  "checkedAt": "2026-11-20T00:08:19.060Z",
+  "checkedAt": "2026-11-23T11:47:00.454Z",
   "checks": [
     "Homepage renders with no JavaScript errors",
     "Global product search and keyboard dismissal",
+    "Search submission navigates to matching catalogue results",
     "Tyre category shows the four supplied brands",
     "Search, empty state, reset and catalogue pagination",
     "Alphabetical sorting",
     "Enquiry add, quantity updates and persistence across reloads",
+    "Download confirmation has no unrelated enquiry action",
     "Email enquiry and downloadable quote list include entered details",
     "Enquiry removal",
     "Product details add the selected quantity",
