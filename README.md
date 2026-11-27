@@ -31,8 +31,9 @@ The build checks TypeScript and creates `dist/`. Static hosts must route applica
 - `attachments/`: original product photographs, retained unchanged.
 - `design/asset-manifest.json`: original-to-optimised image mapping.
 - `design/image-generation.json`: campaign asset provenance and production records.
+- `design/tyre-photo-manifest.json`: new shop photographs, original files and optimised image mapping.
 
-The catalogue contains 42 photographed tool entries and four tyre brand entries. Tyre imagery is labelled as illustrative. Specifications, prices and availability are confirmed by the business during an enquiry.
+The catalogue contains 42 photographed tool entries and four tyre brand entries. Apollo, Ausco and Giant Moon listings use supplied shop photographs. The Mecho listing retains a clearly labelled illustrative image. Specifications, prices and availability are confirmed by the business during an enquiry.
 
 ## Enquiries
 

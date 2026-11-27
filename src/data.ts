@@ -8,6 +8,11 @@ export type Category =
   | "Carpentry"
   | "Tool sets"
   | "Workshop essentials";
+export type ProductPhoto = {
+  src: string;
+  alt: string;
+  position?: string;
+};
 export type Product = {
   id: string;
   name: string;
@@ -17,6 +22,9 @@ export type Product = {
   note?: string;
   featured?: boolean;
   studio?: boolean;
+  photograph?: boolean;
+  imagePosition?: string;
+  gallery?: ProductPhoto[];
 };
 const tool = (
   id: string,
@@ -61,15 +69,17 @@ export const products: Product[] = [
     "Black and yellow handle screwdrivers for general fastening tasks.",
     true,
   ),
-  ...["Apollo", "Ausco", "Giant Moon", "Mecho"].map((brand) => ({
-    id: `${brand.toLowerCase().replace(" ", "-")}-tyres`,
-    name: `${brand} tyres`,
-    category: "Tyres" as Category,
-    image: "/images/tyres-and-tools-hero.webp",
-    description: `${brand} tyres for motorcycles and tricycles. Share your vehicle type and tyre size when enquiring.`,
-    note: "Image for reference. Tyre patterns vary by model and size.",
-    studio: true,
-  })),
+  ...["Apollo", "Ausco", "Giant Moon", "Mecho"].map(
+    (brand): Product => ({
+      id: `${brand.toLowerCase().replace(" ", "-")}-tyres`,
+      name: `${brand} tyres`,
+      category: "Tyres" as Category,
+      image: "/images/tyres-and-tools-hero.webp",
+      description: `${brand} tyres for motorcycles and tricycles. Share your vehicle type and tyre size when enquiring.`,
+      note: "Image for reference. Tyre patterns vary by model and size.",
+      studio: true,
+    }),
+  ),
   tool(
     "socket-set-in-box",
     "Boxed socket set",
@@ -307,6 +317,48 @@ products[2].image = "/images/pliers-studio.webp";
 products[2].studio = true;
 products[3].image = "/images/screwdrivers-studio.webp";
 products[3].studio = true;
+
+const tyrePhotographs: Record<string, ProductPhoto[]> = {
+  "apollo-tyres": [
+    {
+      src: "/images/products/apollo-tyres-stack.webp",
+      alt: "Apollo tyres stacked in the Ausco shop with purple and orange brand labels",
+      position: "50% 52%",
+    },
+    {
+      src: "/images/products/apollo-tyres-shop-display.webp",
+      alt: "Apollo motorcycle and tricycle tyres on display at Ausco",
+    },
+    {
+      src: "/images/products/ausco-shop-tyre-stock.webp",
+      alt: "Tyre stock inside the Ausco shop",
+    },
+  ],
+  "ausco-tyres": [
+    {
+      src: "/images/products/ausco-tyres-display.webp",
+      alt: "Ausco tyres with blue brand labels on the middle shelf of the display",
+      position: "50% 64%",
+    },
+  ],
+  "giant-moon-tyres": [
+    {
+      src: "/images/products/giant-moon-tyres-display.webp",
+      alt: "Giant Moon tyres with purple brand labels on display at Ausco",
+      position: "50% 32%",
+    },
+  ],
+};
+for (const product of products) {
+  const gallery = tyrePhotographs[product.id];
+  if (!gallery) continue;
+  product.image = gallery[0].src;
+  product.imagePosition = gallery[0].position;
+  product.gallery = gallery;
+  product.photograph = true;
+  product.studio = false;
+  delete product.note;
+}
 export const categories: Category[] = [
   "All products",
   "Tyres",

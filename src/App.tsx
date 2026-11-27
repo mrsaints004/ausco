@@ -35,7 +35,7 @@ import {
   CheckCheck,
 } from "lucide-react";
 import { products, categories, contact, locations, whatsappLink } from "./data";
-import type { Product, Category } from "./data";
+import type { Product, ProductPhoto, Category } from "./data";
 
 type QuoteItem = { id: string; quantity: number };
 type ShopContextType = {
@@ -236,17 +236,20 @@ function Footer() {
 function ProductImage({
   product,
   large = false,
+  photo,
 }: {
   product: Product;
   large?: boolean;
+  photo?: ProductPhoto;
 }) {
   return (
     <div
-      className={`product-photo ${product.studio ? "studio" : "source-photo"} ${large ? "large" : ""}`}
+      className={`product-photo ${product.photograph ? "photograph" : product.studio ? "studio" : "source-photo"} ${large ? "large" : ""}`}
     >
       <img
-        src={product.image}
-        alt={product.name}
+        src={photo?.src ?? product.image}
+        alt={photo?.alt ?? product.gallery?.[0]?.alt ?? product.name}
+        style={{ objectPosition: photo?.position ?? product.imagePosition }}
         loading="lazy"
         decoding="async"
       />
@@ -450,8 +453,8 @@ function Home() {
             <Reveal className="category-tile tyres-tile">
               <Link to="/products?category=Tyres">
                 <img
-                  src="/images/tyres-and-tools-hero.webp"
-                  alt="Motorcycle and tricycle tyres"
+                  src="/images/products/ausco-tyres-display.webp"
+                  alt="Motorcycle and tricycle tyres on display at Ausco"
                   loading="lazy"
                 />
                 <span className="category-top">THE ROAD STARTS HERE</span>
@@ -548,18 +551,16 @@ function Home() {
       </section>
       <section className="about-section" id="about">
         <div className="container about-grid">
-          <Reveal className="about-visual">
-            <span className="about-watermark">AUSCO</span>
+          <Reveal className="about-visual with-shop-photo">
             <img
-              src="/images/ausco-mark.webp"
-              alt="Ausco Ventures International emblem"
+              src="/images/products/ausco-ventures-shopfront.webp"
+              alt="Ausco Ventures International shopfront with tyre displays and the business sign"
               loading="lazy"
             />
             <div className="about-visual-caption">
               <span>AUSCO VENTURES</span>
               <b>INTERNATIONAL.</b>
             </div>
-            <span className="about-coordinate">LAGOS · NNEWI</span>
           </Reveal>
           <Reveal className="about-copy">
             <Eyebrow>ABOUT AUSCO</Eyebrow>
@@ -909,7 +910,11 @@ function ProductDetail() {
   );
   const { add, openQuote } = useShop();
   const [quantity, setQuantity] = useState(1);
-  useEffect(() => setQuantity(1), [product?.id]);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  useEffect(() => {
+    setQuantity(1);
+    setPhotoIndex(0);
+  }, [product?.id]);
   if (!product) return <NotFound />;
   const related = products
     .filter((p) => p.category === product.category && p.id !== product.id)
@@ -927,7 +932,36 @@ function ProductDetail() {
           </div>
           <div className="detail-grid">
             <div>
-              <ProductImage product={product} large />
+              <ProductImage
+                product={product}
+                large
+                photo={product.gallery?.[photoIndex]}
+              />
+              {product.gallery && product.gallery.length > 1 && (
+                <div
+                  className="product-gallery"
+                  role="group"
+                  aria-label="Product photographs"
+                >
+                  {product.gallery.map((photo, index) => (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      className={photoIndex === index ? "selected" : ""}
+                      aria-pressed={photoIndex === index}
+                      aria-label={`View photo ${index + 1}: ${photo.alt}`}
+                      onClick={() => setPhotoIndex(index)}
+                    >
+                      <img
+                        src={photo.src}
+                        alt=""
+                        loading="lazy"
+                        style={{ objectPosition: photo.position }}
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
               {product.note && (
                 <p className="photo-disclaimer">{product.note}</p>
               )}

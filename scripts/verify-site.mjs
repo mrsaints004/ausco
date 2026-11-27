@@ -31,6 +31,14 @@ async function screenshot(path, full = true) {
     }
     scrollTo(0, 0);
   });
+  await page.locator("img").evaluateAll(async (images) => {
+    await Promise.all(
+      images.map(async (image) => {
+        image.loading = "eager";
+        await image.decode();
+      }),
+    );
+  });
   await page.waitForTimeout(700);
   await page.screenshot({ path: "design/" + path, fullPage: full });
 }
@@ -64,6 +72,9 @@ checks.push("Search submission navigates to matching catalogue results");
 await go("/products?category=Tyres");
 await expect(page.locator(".product-card")).toHaveCount(4);
 checks.push("Tyre category shows the four supplied brands");
+await expect(page.locator(".product-card .photograph")).toHaveCount(3);
+await expect(page.locator(".product-card .image-note")).toHaveCount(1);
+checks.push("Supplied tyre photos replace three illustrative brand listings");
 await page
   .getByRole("searchbox", { name: "Search catalogue" })
   .fill("no-such-product");
@@ -154,6 +165,31 @@ await expect(
 await page.keyboard.press("Escape");
 checks.push("Product details add the selected quantity");
 await screenshot("product-desktop.png");
+await go("/products/apollo-tyres");
+await expect(page.locator(".product-gallery button")).toHaveCount(3);
+await expect(page.locator(".product-photo.large img")).toHaveAttribute(
+  "src",
+  "/images/products/apollo-tyres-stack.webp",
+);
+await page.locator(".product-gallery button").nth(1).click();
+await expect(page.locator(".product-photo.large img")).toHaveAttribute(
+  "src",
+  "/images/products/apollo-tyres-shop-display.webp",
+);
+await expect(page.locator(".product-gallery button").nth(1)).toHaveAttribute(
+  "aria-pressed",
+  "true",
+);
+await page.locator(".product-gallery button").nth(2).click();
+await expect(page.locator(".product-photo.large img")).toHaveAttribute(
+  "src",
+  "/images/products/ausco-shop-tyre-stock.webp",
+);
+await page.locator(".product-gallery button").first().click();
+checks.push(
+  "Apollo product gallery switches between all three supplied photos",
+);
+await screenshot("apollo-desktop.png");
 await go("/contact");
 await expect(page.locator(".contact-location")).toHaveCount(3);
 await expect(
@@ -169,6 +205,7 @@ for (const width of [360, 390, 768, 1440]) {
     "/",
     "/products",
     "/products/green-mechanics-tool-case",
+    "/products/apollo-tyres",
     "/contact",
   ]) {
     await go(route);

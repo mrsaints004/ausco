@@ -1,0 +1,61 @@
+[
+  {
+    "optimized": "public/images/products/giant-moon-tyres-display.webp",
+    "sha256": "c9cef49b159ac563fa81a891c7036eef4124746eeba178891cd1d045d7e32d61",
+    "originals": [
+      "attachments/tyre-photos/097115d5-902b-44e4-9d9e-f366c04f5d23 (1).jpeg",
+      "attachments/tyre-photos/097115d5-902b-44e4-9d9e-f366c04f5d23.jpeg"
+    ],
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "optimized": "public/images/products/ausco-shop-tyre-stock.webp",
+    "sha256": "e0c71ec0658d2f365c4b1826b8763d3550c4fd480a0f2a511cadd18b97f2d854",
+    "originals": [
+      "attachments/tyre-photos/141db231-9e28-4252-a370-286163aef707 (1).jpeg",
+      "attachments/tyre-photos/141db231-9e28-4252-a370-286163aef707 (2).jpeg",
+      "attachments/tyre-photos/141db231-9e28-4252-a370-286163aef707.jpeg"
+    ],
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "optimized": "public/images/products/apollo-tyres-stack.webp",
+    "sha256": "af638a91ada87db64fdb20d8286bf4976a5182369180468d070688411d617eb8",
+    "originals": [
+      "attachments/tyre-photos/5383ee2c-3ea0-4066-b5fc-8edc6c22a266.jpeg"
+    ],
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "optimized": "public/images/products/apollo-tyres-shop-display.webp",
+    "sha256": "026545cfbd53a536489885361eab7f7f272f4c5478d5e3e87c184ba930b7f82a",
+    "originals": [
+      "attachments/tyre-photos/8e775187-1d6d-43f0-933e-462313a0f42d.jpeg"
+    ],
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "optimized": "public/images/products/ausco-ventures-shopfront.webp",
+    "sha256": "5002e21219f443eb96eeb52a84b7d4cf77b2e307be1403bd0cc7fc7d2f3ef400",
+    "originals": [
+      "attachments/tyre-photos/ab72ff2f-402a-451d-84da-e1edbdd38ef3 (1).jpeg",
+      "attachments/tyre-photos/ab72ff2f-402a-451d-84da-e1edbdd38ef3 (2).jpeg",
+      "attachments/tyre-photos/ab72ff2f-402a-451d-84da-e1edbdd38ef3.jpeg"
+    ],
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "optimized": "public/images/products/ausco-tyres-display.webp",
+    "sha256": "d7aea32daaf258067219289f545e9a5017ec6e08783875aa05b5ab3cea1b78b9",
+    "originals": [
+      "attachments/tyre-photos/cea4b082-6571-42a6-8815-6b662b521444 (1).jpeg"
+    ],
+    "width": 960,
+    "height": 1280
+  }
+]
