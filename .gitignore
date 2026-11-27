@@ -1,8 +1,61 @@
+# Dependencies and package manager caches
 node_modules/
+.npm/
+.pnpm-store/
+
+# Build output and tool caches
 dist/
+dist-ssr/
+coverage/
+.vite/
+.vite-temp/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Environment files and local credentials
 .env*
 !.env.example
+!.env.*.example
+.npmrc.local
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local hosting state; retain the shared Site configuration
+.vercel/
+.netlify/
+.wrangler/
+.openai/*
+!.openai/hosting.json
+
+# Generated browser reports, screenshots and inspection sheets
 playwright-report/
 test-results/
+blob-report/
+playwright/.cache/
+/design/*.png
+/design/*.jpg
+/design/verification.json
+
+# Logs, temporary files and deployment archives
+logs/
+*.log
+*.log.*
+tmp/
+temp/
+.tmp/
 *.tgz
 *.tar.gz
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
