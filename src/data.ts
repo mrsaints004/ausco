@@ -375,7 +375,7 @@ export const contact = {
   phoneDisplay: "0803 405 9823",
   secondPhone: "+2348036223310",
   secondPhoneDisplay: "0803 622 3310",
-  email: "princenwachi28@yahoo.com",
+  email: "sales@auscoventures.com.ng",
 };
 export const locations = [
   {
