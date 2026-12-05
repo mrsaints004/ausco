@@ -39,7 +39,7 @@ The catalogue contains 42 photographed tool entries and four tyre brand entries.
 
 Visitors can save products and quantities in their browser, then review and send their list using WhatsApp or their email app. Copy and download options are also available. The website does not submit orders or process payments.
 
-Telephone numbers and email are taken from the supplied business card. Addresses follow the client’s latest details. Confirm that the primary telephone number is connected to the intended WhatsApp account before a public launch.
+Contact details follow the client’s latest corrections. The primary telephone and WhatsApp number is 0803 405 9823 (+2348034059823). Addresses follow the client’s supplied details.
 
 ## Verification
 

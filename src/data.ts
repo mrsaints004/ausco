@@ -371,8 +371,8 @@ export const categories: Category[] = [
   "Workshop essentials",
 ];
 export const contact = {
-  phone: "+2348034069823",
-  phoneDisplay: "0803 406 9823",
+  phone: "+2348034059823",
+  phoneDisplay: "0803 405 9823",
   secondPhone: "+2348036223310",
   secondPhoneDisplay: "0803 622 3310",
   email: "princenwachi28@yahoo.com",
